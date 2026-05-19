@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isPartyMember(code) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/parties/$(code)).data.memberIds;
+    }
+
+    function keepsPartyIdentity() {
+      return request.resource.data.roomCode == resource.data.roomCode
+        && request.resource.data.hostId == resource.data.hostId
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function addsOnlyCurrentUserToParty() {
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["memberIds", "updatedAt"])
+        && request.resource.data.memberIds.hasAll(resource.data.memberIds)
+        && request.auth.uid in request.resource.data.memberIds;
+    }
+
+    match /users/{userId} {
+      allow create, read, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /parties/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && !exists(/databases/$(database)/documents/parties/$(code))
+        && request.resource.data.roomCode == code
+        && request.resource.data.hostId == request.auth.uid
+        && request.auth.uid in request.resource.data.memberIds
+        && request.resource.data.status == "waiting";
+      allow update: if keepsPartyIdentity()
+        && (
+          (
+            isPartyMember(code)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "receipt", "completedAt", "updatedAt"])
+          )
+          || addsOnlyCurrentUserToParty()
+        );
+      allow delete: if false;
+
+      match /members/{memberId} {
+        allow read: if isPartyMember(code);
+        allow create: if signedIn()
+          && request.auth.uid == memberId
+          && exists(/databases/$(database)/documents/parties/$(code))
+          && request.resource.data.userId == request.auth.uid
+          && request.auth.uid in getAfter(/databases/$(database)/documents/parties/$(code)).data.memberIds;
+        allow update: if signedIn()
+          && request.auth.uid == memberId
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.joinedAt == resource.data.joinedAt;
+        allow delete: if false;
+      }
+    }
+
+    match /metrics/{metricId} {
+      allow create: if signedIn();
+      allow read: if signedIn();
+      allow update, delete: if false;
+    }
+  }
+}

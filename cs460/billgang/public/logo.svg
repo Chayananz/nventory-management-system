@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="BillGang logo">
+  <rect width="256" height="256" rx="44" fill="#FF6B35"/>
+  <path d="M76 48h104a12 12 0 0 1 12 12v136l-22-12-20 12-22-12-22 12-20-12-22 12V60a12 12 0 0 1 12-12Z" fill="#FFF8F0"/>
+  <path d="M94 86h68M94 116h68M94 146h42" stroke="#3B2114" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="164" cy="152" r="18" fill="#10B981"/>
+</svg>

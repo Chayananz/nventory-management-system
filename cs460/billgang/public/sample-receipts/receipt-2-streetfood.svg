@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900">
+  <rect width="640" height="900" fill="#f2f2f2"/>
+  <rect x="150" y="50" width="340" height="780" fill="#fff" stroke="#ccc"/>
+  <g font-family="monospace" fill="#111" font-size="22">
+    <text x="195" y="105" font-size="28" font-weight="700">ร้านป้าส้มตามสั่ง</text>
+    <text x="180" y="160">โต๊ะ 4  18/05/2026</text>
+    <text x="175" y="230">กผก.             65</text>
+    <text x="175" y="275">กผต.             60</text>
+    <text x="175" y="320">ชาไทย 2x25       50</text>
+    <line x1="175" y1="365" x2="465" y2="365" stroke="#111"/>
+    <text x="175" y="420" font-size="30" font-weight="700">รวม             175</text>
+    <text x="205" y="500">ขอบคุณค่ะ</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900">
+  <rect width="640" height="900" fill="#f8f2e8"/>
+  <rect x="120" y="40" width="400" height="820" fill="#fff" stroke="#ddd"/>
+  <g font-family="monospace" fill="#222" font-size="24">
+    <text x="210" y="105" font-size="32" font-weight="700">MK Restaurants</text>
+    <text x="170" y="150">Date: 2026-05-18</text>
+    <text x="155" y="205">Suki Pork Set      299.00</text>
+    <text x="155" y="250">Roasted Duck S     189.00</text>
+    <text x="155" y="295">Tea Refill 2x35     70.00</text>
+    <line x1="150" y1="330" x2="490" y2="330" stroke="#222"/>
+    <text x="155" y="375">Subtotal           558.00</text>
+    <text x="155" y="420">Service 10%         55.80</text>
+    <text x="155" y="465">VAT 7%              39.06</text>
+    <text x="155" y="530" font-size="30" font-weight="700">TOTAL              652.86</text>
+  </g>
+</svg>
